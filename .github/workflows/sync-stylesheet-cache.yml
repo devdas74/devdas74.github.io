@@ -54,7 +54,7 @@ jobs:
           digest = sha256(stylesheet.read_bytes()).hexdigest()[:12]
           versioned_href = f"styles.css?v=sha256-{digest}"
           html = page.read_text(encoding="utf-8")
-          pattern = r'href=(["\\'])styles\\.css(?:\\?v=[^"\\']*)?\\1'
+          pattern = r"""href=(["'])styles\.css(?:\?v=[^"']*)?\1"""
           updated, replacements = re.subn(
               pattern,
               lambda match: f'href={match.group(1)}{versioned_href}{match.group(1)}',
