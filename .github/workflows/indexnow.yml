@@ -45,6 +45,9 @@ jobs:
       - name: Validate central sitemap and IndexNow URL selection
         run: python -m unittest discover -s tests -p "test_*.py" -v
 
+      - name: Verify live key, robots and all three public sitemaps
+        run: python scripts/verify_public_sitemaps.py
+
       - name: Select and submit affected public URLs
         env:
           EVENT_NAME: ${{ github.event_name }}
