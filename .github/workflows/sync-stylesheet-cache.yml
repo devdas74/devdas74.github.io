@@ -1,0 +1,92 @@
+name: Sync stylesheet cache version
+
+on:
+  push:
+    branches: [Development]
+    paths:
+      - styles.css
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: devdas74-stylesheet-cache-Development
+  cancel-in-progress: false
+
+jobs:
+  sync-cache-version:
+    name: Update stylesheet cache version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out Development
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Configure GitHub Actions identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Generate and commit stylesheet cache version
+        env:
+          BRANCH: Development
+        run: |
+          set -euo pipefail
+
+          for attempt in 1 2 3; do
+            echo "Sync attempt $attempt/3"
+            git fetch origin "$BRANCH"
+            git reset --hard "origin/$BRANCH"
+
+            python - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          import re
+
+          stylesheet = Path("styles.css")
+          page = Path("index.html")
+          if not stylesheet.is_file() or not page.is_file():
+              raise SystemExit("Expected styles.css and index.html in repository root")
+
+          digest = sha256(stylesheet.read_bytes()).hexdigest()[:12]
+          versioned_href = f"styles.css?v=sha256-{digest}"
+          html = page.read_text(encoding="utf-8")
+          pattern = r'href=(["\\'])styles\\.css(?:\\?v=[^"\\']*)?\\1'
+          updated, replacements = re.subn(
+              pattern,
+              lambda match: f'href={match.group(1)}{versioned_href}{match.group(1)}',
+              html,
+          )
+
+          if replacements != 1:
+              raise SystemExit(
+                  f"Expected exactly one local stylesheet reference; found {replacements}"
+              )
+
+          if updated != html:
+              page.write_text(updated, encoding="utf-8")
+              print(f"Updated stylesheet cache version: {versioned_href}")
+          else:
+              print(f"Stylesheet cache version is already current: {versioned_href}")
+          PY
+
+            if git diff --quiet -- index.html; then
+              echo "No cache-version change required."
+              exit 0
+            fi
+
+            git add index.html
+            git commit -m "Sync stylesheet cache version"
+            if git push origin "HEAD:$BRANCH"; then
+              echo "Stylesheet cache version pushed successfully."
+              exit 0
+            fi
+
+            echo "Push was rejected; refreshing Development before retry."
+          done
+
+          echo "Failed to push stylesheet cache version after 3 attempts."
+          exit 1
