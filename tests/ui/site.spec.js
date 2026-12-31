@@ -14,7 +14,7 @@ test("homepage renders the developer identity and main sections", async ({ page 
   const response = await page.goto("/");
   expect(response.status()).toBe(200);
   await expect(page).toHaveTitle(/Devdas74/);
-  await expect(page.locator("main h1")).toHaveText(/Building digital experiences with intent\./);
+  await expect(page.locator("main h1")).toHaveText(/Building digital\\s*experiences with intent\./);
   await expect(page.locator(".brand-avatar")).toHaveAttribute("src", /avatars\.githubusercontent\.com\/u\/132875066/);
   await expect(page.locator(".profile-core img")).toBeVisible();
   await expect(page.locator("#primary-nav")).toBeAttached();
