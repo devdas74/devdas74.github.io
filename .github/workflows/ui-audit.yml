@@ -40,7 +40,7 @@ jobs:
         working-directory: tests/ui
         env:
           CI: "true"
-          CAPTURE_VISUAL_BASELINES: "true" # Temporary: capture review screenshots for this verification run.
+          CAPTURE_VISUAL_BASELINES: ${{ inputs.capture_visual_baselines || false }}
         run: npm test
       - name: Upload screenshots and failure diagnostics
         if: always() && hashFiles('test-results/ui/**') != ''
