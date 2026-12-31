@@ -36,7 +36,7 @@
 
   const loadLiveStagixRelease = async () => {
     try {
-      const response = await fetch("https://livestagix.github.io/release.json", { cache: "no-store" });
+      const response = await fetch("https://raw.githubusercontent.com/LiveStagix/livestagix.github.io/main/release.json", { cache: "no-store" });
       if (!response.ok) throw new Error("Release feed unavailable");
       const release = await response.json();
       const releaseUrl = new URL(release.html_url);
