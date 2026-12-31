@@ -8,6 +8,8 @@ on:
       - index.html
       - styles.css
       - script.js
+      - scripts/verify_public_sitemaps.py
+      - .github/workflows/indexnow.yml
       - sitemap.xml
       - 8a4818f4-e1f3-4db1-b4c1-8bde3c51e3cf.txt
   workflow_dispatch:
