@@ -5,7 +5,7 @@ test("project discovery cards explain both products and link to their destinatio
   await expect(page.locator("#projects")).toContainText("mobile-first social quiz platform");
   await expect(page.locator("#projects")).toContainText("gyro-responsive photo motion");
   await expect(page.locator("#projects a[href='https://friendcheck.ai.studio']")).toBeVisible();
-  await expect(page.locator("#projects a[href='https://livestagix.github.io/']")).toBeVisible();
+  await expect(page.locator("#projects a[href='https://livestagix.devdas74.com/']")).toBeVisible();
 });
 
 test("updates navigation and section are connected", async ({ page }) => {
