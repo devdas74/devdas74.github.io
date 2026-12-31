@@ -25,7 +25,7 @@ test("homepage renders the developer identity and main sections", async ({ page 
   await expect(page.locator(".profile-core img")).toBeVisible();
   await expect(page.locator("#primary-nav")).toBeAttached();
   await expect(page.locator(".site-footer")).toBeVisible();
-  await expect(page.locator('link[rel="stylesheet"][href="styles.css"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="stylesheet"][href^="styles.css"]')).toHaveCount(1);
   expect(errors).toEqual([]);
 });
 
