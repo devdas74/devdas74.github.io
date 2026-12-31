@@ -1,0 +1,71 @@
+name: Devdas74 IndexNow
+
+on:
+  push:
+    branches:
+      - Development
+    paths:
+      - index.html
+      - styles.css
+      - script.js
+      - sitemap.xml
+      - 8a4818f4-e1f3-4db1-b4c1-8bde3c51e3cf.txt
+  workflow_dispatch:
+    inputs:
+      submit_existing_urls:
+        description: Submit every URL currently listed in the umbrella sitemap
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devdas74-indexnow-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    name: Verify sitemap and notify IndexNow
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out Development source
+        uses: actions/checkout@v4
+        with:
+          ref: Development
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate central sitemap and IndexNow URL selection
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Select and submit affected public URLs
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          SUBMIT_EXISTING: ${{ inputs.submit_existing_urls }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            if [[ "$SUBMIT_EXISTING" != "true" ]]; then
+              echo "Manual run requested without existing-URL submission; no notification sent."
+              exit 0
+            fi
+            python scripts/indexnow.py --all
+            exit 0
+          fi
+
+          changed_file="$(mktemp)"
+          trap 'rm -f "$changed_file"' EXIT
+          if [[ -z "$PUSH_BEFORE" ]] || [[ "$PUSH_BEFORE" =~ ^0+$ ]] || ! git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+            git ls-files > "$changed_file"
+          else
+            git diff --name-only "$PUSH_BEFORE" HEAD > "$changed_file"
+          fi
+          python scripts/indexnow.py --changed-files-file "$changed_file"

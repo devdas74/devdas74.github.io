@@ -51,3 +51,12 @@ The public GitHub Pages site is https://devdas74.github.io/. The publishing sour
 ## Project updates
 
 The homepage Updates section is reserved for meaningful releases and milestones, not repeated product descriptions or a feed of every commit. LiveStagix's current release is also shown compactly on its project card. LiveStagix release metadata is read from the public `https://raw.githubusercontent.com/LiveStagix/livestagix.github.io/main/release.json` feed. The page validates the release URL before using it and retains a direct official releases link if the feed is unavailable. No GitHub token or private repository data is exposed in browser code. FriendCheck information is editorial and should be refreshed when meaningful product milestones are ready to announce.
+
+## Sitemap and IndexNow
+
+- `sitemap_index.xml` is the central sitemap index for Devdas74, FriendCheck and LiveStagix. Each website retains and serves its own sitemap.
+- `robots.txt` points crawlers to the central sitemap index.
+- `scripts/indexnow.py` submits only canonical `https://devdas74.com` URLs. It verifies the public key file before notifying IndexNow and selects the homepage when its HTML or shared assets change.
+- `.github/workflows/indexnow.yml` runs on relevant pushes to `Development` and supports a manual submission of existing sitemap URLs.
+- `tests/test_indexnow.py` covers URL selection, domain restrictions and empty submissions. `tests/test_sitemap_index.py` validates the central sitemap structure and robots reference.
+- IndexNow acceptance (HTTP 200 or 202) confirms notification receipt, not search-engine indexing. Google sitemap discovery remains a separate Search Console task.
