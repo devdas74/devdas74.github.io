@@ -16,6 +16,11 @@ test("homepage renders the developer identity and main sections", async ({ page 
   await expect(page).toHaveTitle(/Devdas74/);
   await expect(page.locator("main h1")).toContainText("Building digital");
   await expect(page.locator("main h1")).toContainText("experiences with intent.");
+  await expect(page.locator(".hero-lede")).toHaveText("I'm Devdas74, an independent developer building Android and web products.");
+  await expect(page.locator(".hero-meta")).toHaveCount(0);
+  await expect(page.locator("#about .text-link")).toHaveText("About LiveStagix ↗");
+  await expect(page.locator("#about .text-link")).toHaveAttribute("href", "https://livestagix.github.io/about/");
+  await expect(page.locator("#projects .section-note")).toHaveCount(0);
   await expect(page.locator(".brand-avatar")).toHaveAttribute("src", /avatars\.githubusercontent\.com\/u\/132875066/);
   await expect(page.locator(".profile-core img")).toBeVisible();
   await expect(page.locator("#primary-nav")).toBeAttached();
@@ -90,6 +95,11 @@ test("capture mobile and desktop full-page visual review screenshots", async ({ 
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
+    await page.locator("[data-livestagix-release-date]").waitFor();
+    await page.waitForFunction(() => {
+      const date = document.querySelector("[data-livestagix-release-date]");
+      return date && date.textContent.trim() !== "Release feed loading";
+    });
     await page.screenshot({ path: testInfo.outputPath("visual-review-" + viewport.name + ".png"), fullPage: true, animations: "disabled" });
   }
 });
