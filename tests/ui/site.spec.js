@@ -19,7 +19,7 @@ test("homepage renders the developer identity and main sections", async ({ page 
   await expect(page.locator(".hero-lede")).toHaveText("I'm Devdas74, an independent developer building Android and web products.");
   await expect(page.locator(".hero-meta")).toHaveCount(0);
   await expect(page.locator("#about .text-link")).toHaveText("About LiveStagix ↗");
-  await expect(page.locator("#about .text-link")).toHaveAttribute("href", "https://livestagix.github.io/about/");
+  await expect(page.locator("#about .text-link")).toHaveAttribute("href", "https://livestagix.devdas74.com/about/");
   await expect(page.locator("#projects .section-note")).toHaveCount(0);
   await expect(page.locator(".brand-avatar")).toHaveAttribute("src", /avatars\.githubusercontent\.com\/u\/132875066/);
   await expect(page.locator(".profile-core img")).toBeVisible();
