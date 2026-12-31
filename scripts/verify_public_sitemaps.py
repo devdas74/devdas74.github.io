@@ -53,7 +53,7 @@ def validate_urlset(content: bytes, expected_origin: str) -> int:
 
 
 def fetch(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "Devdas74-Sitemap-Verification/1.0"})
+    request = urllib.request.Request(url, headers={"User-Agent": "Devdas74-Sitemap-Verification/1.1"})
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
             if response.status != 200:
