@@ -18,7 +18,7 @@ test("updates navigation and section are connected", async ({ page }) => {
 });
 
 test("LiveStagix release metadata renders from the public release feed", async ({ page }) => {
-  await page.route("https://livestagix.github.io/release.json", route => route.fulfill({
+  await page.route("https://raw.githubusercontent.com/LiveStagix/livestagix.github.io/main/release.json", route => route.fulfill({
     status: 200,
     contentType: "application/json",
     body: JSON.stringify({
@@ -37,7 +37,7 @@ test("LiveStagix release metadata renders from the public release feed", async (
 });
 
 test("release feed failure leaves safe official links and readable fallback text", async ({ page }) => {
-  await page.route("https://livestagix.github.io/release.json", route => route.abort());
+  await page.route("https://raw.githubusercontent.com/LiveStagix/livestagix.github.io/main/release.json", route => route.abort());
   await page.goto("/");
   await expect(page.locator("[data-livestagix-release-date]")).toHaveText("Release feed unavailable");
   await expect(page.locator("[data-livestagix-release]")).toContainText("see official release channel");
