@@ -46,7 +46,7 @@ CAPTURE_VISUAL_BASELINES=true npm test
 
 ## Publishing
 
-The public GitHub Pages site is https://devdas74.github.io/. The publishing source is the `Development` branch at the repository root. The `Stable` branch is not used for website implementation.
+The public GitHub Pages site is https://devdas74.com/. The publishing source is the `Development` branch at the repository root. The `Stable` branch is not used for website implementation.
 
 ## Project updates
 
