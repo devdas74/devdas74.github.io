@@ -41,6 +41,40 @@ for (const viewport of viewports) {
   });
 }
 
+test("mobile visual polish keeps the hero and project cards compact without changing desktop sizing", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const mobile = await page.evaluate(() => {
+    const visual = document.querySelector(".hero-visual");
+    const art = document.querySelector(".project-art");
+    const info = document.querySelector(".project-info");
+    const closingHeading = document.querySelector(".closing-section h2");
+    const labels = [...document.querySelectorAll(".orbit-label")];
+    return {
+      heroMinHeight: getComputedStyle(visual).minHeight,
+      heroTransform: getComputedStyle(visual).transform,
+      projectArtMinHeight: getComputedStyle(art).minHeight,
+      projectInfoPadding: getComputedStyle(info).paddingTop,
+      closingHeadingSize: parseFloat(getComputedStyle(closingHeading).fontSize),
+      labelOpacity: getComputedStyle(labels[0]).opacity,
+    };
+  });
+  expect(mobile.heroMinHeight).toBe("260px");
+  expect(mobile.heroTransform).toContain("matrix(0.76");
+  expect(mobile.projectArtMinHeight).toBe("210px");
+  expect(mobile.projectInfoPadding).toBe("22px");
+  expect(mobile.closingHeadingSize).toBeLessThanOrEqual(48);
+  expect(mobile.labelOpacity).toBe("0.68");
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const desktop = await page.evaluate(() => ({
+    heroMinHeight: getComputedStyle(document.querySelector(".hero-visual")).minHeight,
+    projectArtMinHeight: getComputedStyle(document.querySelector(".project-art")).minHeight,
+  }));
+  expect(desktop.heroMinHeight).toBe("440px");
+  expect(desktop.projectArtMinHeight).toBe("250px");
+});
+
 test("mobile navigation opens, closes with Escape and restores focus", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
