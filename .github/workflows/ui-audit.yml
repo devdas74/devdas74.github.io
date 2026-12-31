@@ -1,0 +1,52 @@
+name: Website UI audit
+
+on:
+  push:
+    branches: [Development]
+  workflow_dispatch:
+    inputs:
+      capture_visual_baselines:
+        description: Capture full-page mobile and desktop screenshots
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devdas74-website-ui-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-audit:
+    name: Chromium UI and accessibility audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out Development source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned audit dependencies
+        working-directory: tests/ui
+        run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium
+        working-directory: tests/ui
+        run: npx playwright install --with-deps chromium
+      - name: Run browser and accessibility audits
+        working-directory: tests/ui
+        env:
+          CI: "true"
+          CAPTURE_VISUAL_BASELINES: ${{ inputs.capture_visual_baselines || false }}
+        run: npm test
+      - name: Upload screenshots and failure diagnostics
+        if: always() && hashFiles('test-results/ui/**') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: devdas74-website-ui-diagnostics
+          path: test-results/ui/
+          if-no-files-found: ignore
+          retention-days: 7

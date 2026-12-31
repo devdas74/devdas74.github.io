@@ -1,0 +1,11 @@
+{
+  "name": "devdas74-website-ui-audit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Playwright browser regression and accessibility checks for the Devdas74 portfolio.",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.56.1"
+  }
+}

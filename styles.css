@@ -59,10 +59,7 @@ button { font: inherit; }
   border-bottom: 1px solid var(--line); position: relative; z-index: 5;
 }
 .brand { display: inline-flex; align-items: center; gap: 12px; }
-.brand-mark {
-  width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line-bright);
-  border-radius: 10px; color: var(--cyan); font: 700 15px var(--mono); box-shadow: inset 0 0 18px rgba(109,227,255,.08);
-}
+.brand-avatar { width: 36px; height: 36px; display: block; flex: 0 0 auto; object-fit: cover; border: 1px solid var(--line-bright); border-radius: 50%; box-shadow: 0 0 18px rgba(109,227,255,.12); }
 .brand-mark span { font-size: 9px; margin-left: -3px; }
 .brand-name, .footer-brand { font: 700 13px var(--mono); letter-spacing: .16em; }
 .brand-name span, .footer-brand span { color: var(--cyan); }
@@ -113,14 +110,14 @@ h1 { font-size: clamp(46px, 6.6vw, 82px); line-height: 1.04; letter-spacing: -.0
 .orbit-one { width: 290px; height: 290px; transform: rotateX(66deg) rotate(-28deg); }
 .orbit-two { width: 370px; height: 370px; transform: rotateX(66deg) rotate(38deg); border-color: rgba(178,140,255,.25); }
 .orbit-three { width: 245px; height: 245px; transform: rotateY(67deg) rotate(28deg); border-style: dashed; border-color: rgba(109,227,255,.24); }
-.core {
-  width: 116px; height: 116px; border: 1px solid rgba(109,227,255,.58); border-radius: 32px;
-  display: flex; align-items: center; justify-content: center; gap: 3px; transform: rotate(-10deg);
+.profile-core {
+  width: 132px; height: 132px; display: grid; place-items: center; position: relative;
+  border: 1px solid rgba(109,227,255,.62); border-radius: 50%; transform: rotate(-8deg);
   background: linear-gradient(145deg, rgba(21,47,70,.88), rgba(23,22,55,.9));
-  box-shadow: 0 0 50px rgba(63,177,229,.18), inset 0 0 30px rgba(109,227,255,.1);
+  box-shadow: 0 0 50px rgba(63,177,229,.2), inset 0 0 30px rgba(109,227,255,.1);
 }
-.core span { font-size: 48px; font-weight: 750; letter-spacing: -.1em; }
-.core i { color: var(--cyan); font: 700 12px var(--mono); align-self: flex-end; margin-bottom: 34px; }
+.profile-core::before { content: ""; position: absolute; inset: -9px; border: 1px solid rgba(178,140,255,.38); border-radius: 50%; }
+.profile-core img { width: 104px; height: 104px; display: block; object-fit: cover; border: 2px solid rgba(237,243,255,.8); border-radius: 50%; transform: rotate(8deg); }
 .orbit-label { position: absolute; color: var(--subtle); font-size: 8px; }
 .orbit-label-top { top: 14%; right: 0; }
 .orbit-label-bottom { bottom: 13%; left: 0; }
